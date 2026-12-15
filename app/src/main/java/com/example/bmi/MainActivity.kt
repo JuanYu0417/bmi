@@ -5,6 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
@@ -39,21 +41,26 @@ fun BMIScreen(bmi: ViewModel_bmi = viewModel()) {
             text = "BMI Calculator!",
             style = MaterialTheme.typography.headlineMedium
         )
+        Spacer(modifier = Modifier.height(16.dp))
         TextField(
             value = bmi.height,
             onValueChange = { bmi.updateHeight(it)},
+            label ={ Text("Height(m)")},
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Decimal
             )
         )
+        Spacer(modifier = Modifier.height(16.dp))
         TextField(
 
             value = bmi.weight,
             onValueChange = { bmi.updateWeight(it)},
+            label = { Text("Weight (kg)")},
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Decimal
         )
         )
+        Spacer(modifier = Modifier.height(16.dp))
         Text(text = "Your BMI is %.2f".format(bmi.bmi))
     }
 }
